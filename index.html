@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WheelLeg · VL53L9CX + AIO6</title>
-  <meta name="description" content="Unified 6-in-1 527 KiB wheel-leg controller (AIO6) on STM32H7 paired with VL53L9CX 18x14 dToF terrain perception on STM32H523." />
+  <title>SightMimic · VL53L9CX + AIO6</title>
+  <meta name="description" content="SightMimic: Unified 6-in-1 527 KiB wheel-leg controller (AIO6) on STM32H7 paired with VL53L9CX 18x14 dToF terrain perception on STM32H523." />
   <link rel="stylesheet" href="assets/css/tokens.css" />
   <link rel="stylesheet" href="assets/css/site.css" />
 </head>
@@ -13,7 +13,7 @@
   <!-- Floating Liquid Glass Navigation (Chrome Layer Only) -->
   <div class="nav-wrap">
     <nav class="nav-bar" aria-label="Primary">
-      <a href="#top" class="nav-brand">WheelLeg</a>
+      <a href="#top" class="nav-brand">SightMimic</a>
       <div class="nav-links">
         <a href="#demo" data-i18n="nav.demo">在线试玩</a>
         <a href="#skills" data-i18n="nav.skills">六项技能</a>
@@ -38,7 +38,7 @@
     <section id="top" class="hero">
       <div class="container">
         <div class="hero-copy">
-          <p class="hero-eyebrow" data-i18n="hero.eyebrow">VL53L9CX · AIO6 SuperMimic</p>
+          <p class="hero-eyebrow" data-i18n="hero.eyebrow">SightMimic · VL53L9CX + AIO6</p>
           <h1 data-i18n="hero.title">一套策略，两颗芯片。<br>看清每一步地形。</h1>
           <p class="hero-sub" data-i18n="hero.sub">
             527 KiB 统一网络在 STM32H7 上以 100 Hz 统管六项轮腿技能，由 STM32H523 经 18×14 dToF 雷达与 5 Mbps CAN-FD 实时前瞻。
@@ -95,7 +95,7 @@
         </div>
 
         <div class="demo-stage scroll-stage">
-          <img src="media/posters/demo_poster.jpg" alt="WheelLeg 3D Studio Sandbox" />
+          <img src="media/posters/demo_poster.jpg" alt="SightMimic 3D Studio Sandbox" />
           <div class="demo-stage-bar">
             <div class="demo-stage-meta">
               <strong>MuJoCo WASM · Model A v3 + AIO6</strong>
@@ -112,7 +112,7 @@
 
     <dialog id="demoDialog" class="demo-dialog">
       <div class="dialog-head">
-        <span class="dialog-title">WheelLeg · AIO6 3D Sandbox</span>
+        <span class="dialog-title">SightMimic · AIO6 3D Sandbox</span>
         <div style="display:flex;align-items:center;gap:8px;">
           <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-plain" style="height:30px;font-size:13px;" data-i18n="demo.newTab">新标签页打开</a>
           <button id="closeDemoBtn" class="icon-btn" type="button" aria-label="关闭">
@@ -120,7 +120,7 @@
           </button>
         </div>
       </div>
-      <iframe id="demoIframe" class="dialog-frame" title="WheelLeg 3D Sandbox"></iframe>
+      <iframe id="demoIframe" class="dialog-frame" title="SightMimic 3D Sandbox"></iframe>
     </dialog>
 
     <!-- 3. CLEAN STUDIO SKILL REEL -->
@@ -459,22 +459,23 @@
         <div class="reading reveal">
           <p class="sec-kicker">BibTeX</p>
           <h2 style="font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.02em;margin:0 0 10px;" data-i18n="cite.title">
-            18×14 dToF 感知与 AIO6 六合一轮腿控制
+            SightMimic · 18×14 dToF 感知与 AIO6 轮腿控制
           </h2>
 
           <div class="cite-block">
             <button id="copyBibBtn" class="btn cite-copy" type="button" data-i18n="cite.copy">复制</button>
-            <pre class="bibtex" id="bibtexCode">@misc{wheelleg2026aio6,
-  title  = {VL53L9CX 18x14 dToF Perception and Unified 6-in-1 AIO6 Control
+            <pre class="bibtex" id="bibtexCode">@misc{sightmimic2026,
+  title  = {SightMimic: VL53L9CX 18x14 dToF Perception and Unified 6-in-1 AIO6 Control
             for Closed-Chain Wheel-Legged Robots},
   year   = {2026},
+  url    = {https://sightmimic.github.io/},
   note   = {STM32H523 DC_NPU (201 KiB) + STM32H7 AIO6 (527 KiB, 100 Hz)}
 }</pre>
           </div>
         </div>
 
         <footer class="site-foot">
-          <span data-i18n="cite.scope">VL53L9CX · AIO6 SuperMimic</span>
+          <span data-i18n="cite.scope">SightMimic · VL53L9CX + AIO6</span>
           <span class="mono">STM32H523 + STM32H7</span>
         </footer>
       </div>

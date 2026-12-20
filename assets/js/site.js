@@ -1,11 +1,11 @@
-/* WheelLeg · Fly UI minimalist interactive controller */
+/* SightMimic · minimalist interactive controller */
 (() => {
   'use strict';
 
   const COPY = {
     zh: {
       'nav.demo': '在线试玩', 'nav.skills': '六项技能', 'nav.perc': '雷达感知', 'nav.arch': '架构', 'nav.data': '数据', 'nav.try': '试玩',
-      'hero.eyebrow': 'VL53L9CX · AIO6 SuperMimic',
+      'hero.eyebrow': 'SightMimic · VL53L9CX + AIO6',
       'hero.title': '一套策略，两颗芯片。<br>看清每一步地形。',
       'hero.sub': '527 KiB 统一网络在 STM32H7 上以 100 Hz 统管六项轮腿技能，由 STM32H523 经 18×14 dToF 雷达与 5 Mbps CAN-FD 实时前瞻。',
       'hero.cta': '启动 3D 试玩', 'hero.secondary': '查看 18×14 感知',
@@ -39,13 +39,13 @@
       'sp.core': '处理器', 'sp.sensor': '光学前端', 'sp.model': '推理网络', 'sp.io': '张量接口',
       'sp.params': '参数与算力', 'sp.flash': '总 Flash', 'sp.ram': '总 RAM', 'sp.err': '主机最大误差', 'sp.bus': '板间总线',
       'faq.title': '常见问题。', 'faq.expand': '全部展开', 'faq.collapse': '全部收起',
-      'cite.title': '18×14 dToF 感知与 AIO6 六合一轮腿控制',
+      'cite.title': 'SightMimic · 18×14 dToF 感知与 AIO6 轮腿控制',
       'cite.copy': '复制', 'cite.copied': '已复制',
-      'cite.scope': 'VL53L9CX · AIO6 SuperMimic'
+      'cite.scope': 'SightMimic · VL53L9CX + AIO6'
     },
     en: {
       'nav.demo': 'Demo', 'nav.skills': 'Skills', 'nav.perc': 'Perception', 'nav.arch': 'Architecture', 'nav.data': 'Benchmarks', 'nav.try': 'Try it',
-      'hero.eyebrow': 'VL53L9CX · AIO6 SuperMimic',
+      'hero.eyebrow': 'SightMimic · VL53L9CX + AIO6',
       'hero.title': 'One policy. Two MCUs.<br>Terrain in sight.',
       'hero.sub': 'A single 527 KiB network runs six wheel-leg skills at 100 Hz on STM32H7, guided by 18×14 dToF perception on STM32H523 over 5 Mbps CAN-FD.',
       'hero.cta': 'Start 3D Demo', 'hero.secondary': 'Explore 18×14 perception',
@@ -79,9 +79,9 @@
       'sp.core': 'MCU Core', 'sp.sensor': 'Optics', 'sp.model': 'Network', 'sp.io': 'Tensors',
       'sp.params': 'Params & MACCs', 'sp.flash': 'Total Flash', 'sp.ram': 'Total RAM', 'sp.err': 'Max Abs Error', 'sp.bus': 'Inter-Board',
       'faq.title': 'Questions.', 'faq.expand': 'Expand all', 'faq.collapse': 'Collapse all',
-      'cite.title': '18×14 dToF Perception & Unified AIO6 Control',
+      'cite.title': 'SightMimic · 18×14 dToF Perception & Unified AIO6 Control',
       'cite.copy': 'Copy', 'cite.copied': 'Copied',
-      'cite.scope': 'VL53L9CX · AIO6 SuperMimic'
+      'cite.scope': 'SightMimic · VL53L9CX + AIO6'
     }
   };
 
