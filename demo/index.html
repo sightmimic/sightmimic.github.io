@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WheelLeg · AIO6 3D Studio</title>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div id="canvasWrap">
+    <canvas id="threeCanvas"></canvas>
+  </div>
+
+  <!-- Minimal Loading Veil -->
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loaderText">Loading MuJoCo WASM &amp; AIO6 (524 KiB)…</div>
+  </div>
+
+  <!-- Top Telemetry & Live 18x14 ToF -->
+  <div class="top-bar">
+    <div class="glass-pill">
+      <span class="status-dot" id="policyDot"></span>
+      <strong id="skillBadge" class="mono">DRIVE</strong>
+      <span class="mono" style="color:var(--info);font-weight:600;display:none;" id="phaseBadge"></span>
+      <span class="mono" style="color:var(--label-secondary);" id="stepCounter">step 0 · 0.0s</span>
+      <span class="mono" style="color:var(--label-secondary);" id="teleStats">z=0.28m · v=0.00m/s</span>
+    </div>
+
+    <div class="tof-card" id="tofHud">
+      <div class="tof-card-head">
+        <span>18×14 ToF</span>
+        <span id="tofMinDist">--m</span>
+      </div>
+      <canvas id="liveTofCanvas" width="14" height="18"></canvas>
+      <div class="tof-card-foot">
+        <strong id="tofModeBadge">KEEP</strong>
+        <span id="tofTargetH">0.24m</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="whisper" id="dragPrompt">拖拽车身施加扰动 · WASD 遥控（已开启 ToF 自动上台阶 / 400mm 起跳）· Space 跳跃</div>
+
+  <!-- Bottom Floating Dock & Control Sheet -->
+  <div class="bottom-dock">
+    <div class="sheet" id="controlsDrawer">
+      <div class="ctrl-row">
+        <label for="heightSlider">目标腿高</label>
+        <input id="heightSlider" type="range" min="0.215" max="0.395" step="0.005" value="0.240" />
+        <span class="val" id="heightVal">0.240 m</span>
+      </div>
+      <div class="ctrl-row">
+        <label for="frictionSlider">地面摩擦</label>
+        <input id="frictionSlider" type="range" min="0.20" max="1.00" step="0.05" value="0.85" />
+        <span class="val" id="frictionVal">0.85</span>
+      </div>
+      <div class="ctrl-row">
+        <label for="noiseSlider">动作噪声</label>
+        <input id="noiseSlider" type="range" min="0.00" max="0.40" step="0.02" value="0.00" />
+        <span class="val" id="noiseVal">0.00</span>
+      </div>
+      <div class="sheet-actions">
+        <button id="policyToggleBtn" class="dock-btn active" type="button">Policy ON</button>
+        <button id="autoTofBtn" class="dock-btn active" type="button">ToF 闭环 ON</button>
+        <button id="autoSrBtn" class="dock-btn active" type="button">自动自起</button>
+        <button id="hlGyroBtn" class="dock-btn soft" type="button">高低陀螺平动</button>
+      </div>
+      <div class="sheet-actions" style="padding-top:8px;">
+        <button id="tpOriginBtn" class="dock-btn soft" type="button">平地原点</button>
+        <button id="tpStairBtn" class="dock-btn soft" type="button">ToF 自动上台阶</button>
+        <button id="tpJump400Btn" class="dock-btn soft" type="button">ToF 400mm 跳台</button>
+        <button id="tpHighlandBtn" class="dock-btn soft" type="button">ToF 高地下台</button>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button class="dock-btn active" data-skill="drive" type="button">平地</button>
+      <button class="dock-btn" data-skill="gyro" type="button">小陀螺</button>
+      <button class="dock-btn" data-skill="stair" type="button">上台阶</button>
+      <button class="dock-btn" data-skill="jump" type="button">跳跃</button>
+      <button class="dock-btn" data-skill="sr" type="button" title="模拟倒扣并触发完整翻身自起">自起</button>
+      <span class="dock-sep"></span>
+      <button id="tipBtn" class="dock-btn" type="button" title="施加倾覆推力">推倒</button>
+      <button id="resetBtn" class="dock-btn" type="button" title="重置位置">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a6 6 0 1 0 1.8-4.3L4 7.5"/><path d="M4 3.5v4h4"/></svg>
+      </button>
+      <button id="pauseBtn" class="dock-btn" type="button" aria-label="暂停或继续">
+        <svg id="pauseIcon" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="4.5" x2="7" y2="15.5"/><line x1="13" y1="4.5" x2="13" y2="15.5"/></svg>
+      </button>
+      <button id="drawerBtn" class="dock-btn" type="button" aria-label="展开参数与场景">
+        <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="6" x2="16" y2="6"/><circle cx="8" cy="6" r="2" fill="currentColor"/><line x1="4" y1="14" x2="16" y2="14"/><circle cx="13" cy="14" r="2" fill="currentColor"/></svg>
+      </button>
+      <button id="tofToggleBtn" class="dock-btn active" type="button" title="开关 Model A v3 ToF 自动闭环控制">ToF闭环</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

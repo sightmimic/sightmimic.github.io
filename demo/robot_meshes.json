@@ -1,0 +1,1133 @@
+{
+  "parts": [
+    {
+      "body": "base_link",
+      "geom": "visual_base_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#2f3137",
+        "metalness": 0.18,
+        "roughness": 0.56
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u32",
+      "bbox_min": [
+        -0.2579646110534668,
+        -0.2997936010360718,
+        -0.14498697221279144
+      ],
+      "bbox_span": [
+        0.5329291820526123,
+        0.59958815574646,
+        0.23271533846855164
+      ],
+      "vertex_count": 128109,
+      "index_count": 760962,
+      "pos_offset": 0,
+      "norm_offset": 768656,
+      "idx_offset": 1152984
+    },
+    {
+      "body": "l_thigh_link",
+      "geom": "visual_l_thigh_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#cfd3db",
+        "metalness": 0.44,
+        "roughness": 0.34
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.2408236861228943,
+        0.016599999740719795,
+        -0.05687793344259262
+      ],
+      "bbox_span": [
+        0.2817051112651825,
+        0.04399999976158142,
+        0.09787704050540924
+      ],
+      "vertex_count": 4847,
+      "index_count": 29436,
+      "pos_offset": 4196832,
+      "norm_offset": 4225916,
+      "idx_offset": 4240460
+    },
+    {
+      "body": "l_shank_link",
+      "geom": "visual_l_shank_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#cfd3db",
+        "metalness": 0.44,
+        "roughness": 0.34
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.028830960392951965,
+        0.02160000056028366,
+        -0.2582339644432068
+      ],
+      "bbox_span": [
+        0.16679540276527405,
+        0.07010000199079514,
+        0.3295459747314453
+      ],
+      "vertex_count": 12426,
+      "index_count": 60852,
+      "pos_offset": 4299332,
+      "norm_offset": 4373888,
+      "idx_offset": 4411168
+    },
+    {
+      "body": "l_wheel_link",
+      "geom": "visual_l_wheel_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#1c1d21",
+        "metalness": 0.06,
+        "roughness": 0.86
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.059929776936769485,
+        0.061149999499320984,
+        -0.059998027980327606
+      ],
+      "bbox_span": [
+        0.1198987364768982,
+        0.027900002896785736,
+        0.11984064429998398
+      ],
+      "vertex_count": 3468,
+      "index_count": 21036,
+      "pos_offset": 4532872,
+      "norm_offset": 4553680,
+      "idx_offset": 4564084
+    },
+    {
+      "body": "l_hip_drive_link",
+      "geom": "visual_l_hip_drive_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.0406135730445385,
+        0.00850000698119402,
+        -0.08773484826087952
+      ],
+      "bbox_span": [
+        0.11874924600124359,
+        0.0414000041782856,
+        0.12865763902664185
+      ],
+      "vertex_count": 2517,
+      "index_count": 15402,
+      "pos_offset": 4606156,
+      "norm_offset": 4621260,
+      "idx_offset": 4628812
+    },
+    {
+      "body": "l_link2_link",
+      "geom": "visual_l_link2_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.12785692512989044,
+        0.02409999445080757,
+        -0.03909420222043991
+      ],
+      "bbox_span": [
+        0.13783994317054749,
+        0.018500015139579773,
+        0.04901468753814697
+      ],
+      "vertex_count": 682,
+      "index_count": 4152,
+      "pos_offset": 4659616,
+      "norm_offset": 4663708,
+      "idx_offset": 4665756
+    },
+    {
+      "body": "l_link3_link",
+      "geom": "visual_l_link3_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.07189132273197174,
+        0.020899999886751175,
+        -0.00980312004685402
+      ],
+      "bbox_span": [
+        0.0818738341331482,
+        0.03539999946951866,
+        0.18928195536136627
+      ],
+      "vertex_count": 647,
+      "index_count": 3894,
+      "pos_offset": 4674060,
+      "norm_offset": 4677944,
+      "idx_offset": 4679888
+    },
+    {
+      "body": "l_parallel_link",
+      "geom": "visual_l_parallel_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.11777440458536148,
+        0.024099983274936676,
+        -0.009910951368510723
+      ],
+      "bbox_span": [
+        0.12776601314544678,
+        0.01850000023841858,
+        0.024316195398569107
+      ],
+      "vertex_count": 725,
+      "index_count": 4410,
+      "pos_offset": 4687676,
+      "norm_offset": 4692028,
+      "idx_offset": 4694204
+    },
+    {
+      "body": "r_thigh_link",
+      "geom": "visual_r_thigh_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#cfd3db",
+        "metalness": 0.44,
+        "roughness": 0.34
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.20725367963314056,
+        -0.04980000481009483,
+        -0.14507977664470673
+      ],
+      "bbox_span": [
+        0.2481321394443512,
+        0.03320000320672989,
+        0.18577620387077332
+      ],
+      "vertex_count": 4046,
+      "index_count": 24444,
+      "pos_offset": 4703024,
+      "norm_offset": 4727300,
+      "idx_offset": 4739440
+    },
+    {
+      "body": "r_shank_link",
+      "geom": "visual_r_shank_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#cfd3db",
+        "metalness": 0.44,
+        "roughness": 0.34
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.04216288775205612,
+        -0.0917000025510788,
+        -0.20807267725467682
+      ],
+      "bbox_span": [
+        0.25149962306022644,
+        0.07259999960660934,
+        0.27173328399658203
+      ],
+      "vertex_count": 12925,
+      "index_count": 63876,
+      "pos_offset": 4788328,
+      "norm_offset": 4865880,
+      "idx_offset": 4904656
+    },
+    {
+      "body": "r_wheel_link",
+      "geom": "visual_r_wheel_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#1c1d21",
+        "metalness": 0.06,
+        "roughness": 0.86
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.05999995023012161,
+        -0.08905000239610672,
+        -0.05994822829961777
+      ],
+      "bbox_span": [
+        0.11981146037578583,
+        0.027900002896785736,
+        0.1199025809764862
+      ],
+      "vertex_count": 3482,
+      "index_count": 21120,
+      "pos_offset": 5032408,
+      "norm_offset": 5053300,
+      "idx_offset": 5063748
+    },
+    {
+      "body": "r_hip_drive_link",
+      "geom": "visual_r_hip_drive_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.040805261582136154,
+        -0.04980000481009483,
+        -0.06579269468784332
+      ],
+      "bbox_span": [
+        0.13782836496829987,
+        0.041300006210803986,
+        0.10658258944749832
+      ],
+      "vertex_count": 2496,
+      "index_count": 15276,
+      "pos_offset": 5105988,
+      "norm_offset": 5120964,
+      "idx_offset": 5128452
+    },
+    {
+      "body": "r_link2_link",
+      "geom": "visual_r_link2_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.09552005678415298,
+        -0.040800001472234726,
+        -0.09623722732067108
+      ],
+      "bbox_span": [
+        0.10550729930400848,
+        0.01680000126361847,
+        0.10622845590114594
+      ],
+      "vertex_count": 670,
+      "index_count": 4080,
+      "pos_offset": 5159004,
+      "norm_offset": 5163024,
+      "idx_offset": 5165036
+    },
+    {
+      "body": "r_link3_link",
+      "geom": "visual_r_link3_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.12672585248947144,
+        -0.05300000682473183,
+        -0.009935005567967892
+      ],
+      "bbox_span": [
+        0.1366226077079773,
+        0.030100006610155106,
+        0.15751595795154572
+      ],
+      "vertex_count": 602,
+      "index_count": 3636,
+      "pos_offset": 5173196,
+      "norm_offset": 5176808,
+      "idx_offset": 5178616
+    },
+    {
+      "body": "r_parallel_link",
+      "geom": "visual_r_parallel_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.10055386275053024,
+        -0.04100000113248825,
+        -0.06866235285997391
+      ],
+      "bbox_span": [
+        0.1105184555053711,
+        0.01680000126361847,
+        0.07855233550071716
+      ],
+      "vertex_count": 689,
+      "index_count": 4194,
+      "pos_offset": 5185888,
+      "norm_offset": 5190024,
+      "idx_offset": 5192092
+    },
+    {
+      "body": "gimbal_yaw_link",
+      "geom": "visual_gimbal_yaw_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#41444d",
+        "metalness": 0.18,
+        "roughness": 0.54
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.20074763894081116,
+        -0.04019404947757721,
+        -0.04820000007748604
+      ],
+      "bbox_span": [
+        0.23474015295505524,
+        0.12348151206970215,
+        0.31380000710487366
+      ],
+      "vertex_count": 12742,
+      "index_count": 80940,
+      "pos_offset": 5200480,
+      "norm_offset": 5276932,
+      "idx_offset": 5315160
+    },
+    {
+      "body": "gimbal_pitch_link",
+      "geom": "visual_gimbal_pitch_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#41444d",
+        "metalness": 0.18,
+        "roughness": 0.54
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.1349097192287445,
+        -0.10786885023117065,
+        -0.03292115032672882
+      ],
+      "bbox_span": [
+        0.3342573046684265,
+        0.17963576316833496,
+        0.1544879674911499
+      ],
+      "vertex_count": 50735,
+      "index_count": 252042,
+      "pos_offset": 5477040,
+      "norm_offset": 5781452,
+      "idx_offset": 5933660
+    },
+    {
+      "body": "gimbal_chute2_link",
+      "geom": "visual_gimbal_chute2_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.027998963370919228,
+        -0.004134548362344503,
+        -0.00368451327085495
+      ],
+      "bbox_span": [
+        0.030619429424405098,
+        0.005971348844468594,
+        0.014489337801933289
+      ],
+      "vertex_count": 59,
+      "index_count": 366,
+      "pos_offset": 6437744,
+      "norm_offset": 6438100,
+      "idx_offset": 6438280
+    },
+    {
+      "body": "gimbal_pitch_crank_link",
+      "geom": "visual_gimbal_pitch_crank_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.05191238224506378,
+        0.012018542736768723,
+        -0.016969705000519753
+      ],
+      "bbox_span": [
+        0.06747883558273315,
+        0.020114615559577942,
+        0.07056552916765213
+      ],
+      "vertex_count": 877,
+      "index_count": 5514,
+      "pos_offset": 6439012,
+      "norm_offset": 6444276,
+      "idx_offset": 6446908
+    },
+    {
+      "body": "gimbal_pitch_coupler_link",
+      "geom": "visual_gimbal_pitch_coupler_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.013145730830729008,
+        0.034967467188835144,
+        -0.008489413186907768
+      ],
+      "bbox_span": [
+        0.0716339722275734,
+        0.0202232263982296,
+        0.10086038708686829
+      ],
+      "vertex_count": 439,
+      "index_count": 2646,
+      "pos_offset": 6457936,
+      "norm_offset": 6460572,
+      "idx_offset": 6461892
+    },
+    {
+      "body": "gimbal_chute1_link",
+      "geom": "visual_gimbal_chute1_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.0027387423906475306,
+        -0.0016474784351885319,
+        -0.008435406722128391
+      ],
+      "bbox_span": [
+        0.03822007402777672,
+        0.0067196921445429325,
+        0.014259252697229385
+      ],
+      "vertex_count": 63,
+      "index_count": 390,
+      "pos_offset": 6467184,
+      "norm_offset": 6467564,
+      "idx_offset": 6467756
+    },
+    {
+      "body": "l_thick_sprocket_link",
+      "geom": "visual_l_thick_sprocket_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.04090346395969391,
+        -0.0003000002761837095,
+        -0.04099595919251442
+      ],
+      "bbox_span": [
+        0.08185726404190063,
+        0.01907999999821186,
+        0.08164921402931213
+      ],
+      "vertex_count": 1307,
+      "index_count": 8058,
+      "pos_offset": 6468536,
+      "norm_offset": 6476380,
+      "idx_offset": 6480304
+    },
+    {
+      "body": "l_thin_sprocket_link",
+      "geom": "visual_l_thin_sprocket_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.040986981242895126,
+        -0.0003000002761837095,
+        -0.04076167568564415
+      ],
+      "bbox_span": [
+        0.08181767165660858,
+        0.013000000268220901,
+        0.08176028728485107
+      ],
+      "vertex_count": 1263,
+      "index_count": 7794,
+      "pos_offset": 6496420,
+      "norm_offset": 6504000,
+      "idx_offset": 6507792
+    },
+    {
+      "body": "r_thick_sprocket_link",
+      "geom": "visual_r_thick_sprocket_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.04093092679977417,
+        -0.018780000507831573,
+        -0.04098757728934288
+      ],
+      "bbox_span": [
+        0.08186185359954834,
+        0.018080001696944237,
+        0.08158224821090698
+      ],
+      "vertex_count": 1025,
+      "index_count": 6438,
+      "pos_offset": 6523380,
+      "norm_offset": 6529532,
+      "idx_offset": 6532608
+    },
+    {
+      "body": "r_thin_sprocket_link",
+      "geom": "visual_r_thin_sprocket_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#555963",
+        "metalness": 0.3,
+        "roughness": 0.44
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.04066267982125282,
+        -0.012600000016391277,
+        -0.04089838266372681
+      ],
+      "bbox_span": [
+        0.08165960013866425,
+        0.011899999342858791,
+        0.08185559511184692
+      ],
+      "vertex_count": 967,
+      "index_count": 6090,
+      "pos_offset": 6545484,
+      "norm_offset": 6551288,
+      "idx_offset": 6554192
+    },
+    {
+      "body": "gimbal_yaw_motor_link",
+      "geom": "visual_gimbal_yaw_motor_link",
+      "pos": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quat": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "style": {
+        "color": "#9ca2ad",
+        "metalness": 0.34,
+        "roughness": 0.4
+      },
+      "encoding": "i16_i8",
+      "idx_type": "u16",
+      "bbox_min": [
+        -0.03298064321279526,
+        -0.03299940004944801,
+        -0.09350000321865082
+      ],
+      "bbox_span": [
+        0.06596128642559052,
+        0.06599880009889603,
+        0.1161000058054924
+      ],
+      "vertex_count": 1151,
+      "index_count": 7098,
+      "pos_offset": 6566372,
+      "norm_offset": 6573280,
+      "idx_offset": 6576736
+    }
+  ],
+  "spring_sites": {
+    "l_spring_thigh_frame": {
+      "body": "l_thigh_link",
+      "pos": [
+        -0.0175667710115878,
+        0.0339000077958877,
+        -0.0478791035445325
+      ]
+    },
+    "L_spring_thigh": {
+      "body": "l_thigh_link",
+      "pos": [
+        -0.01756677101158777,
+        0.03390000779588767,
+        -0.04787910354453251
+      ]
+    },
+    "l_spring_shank_frame": {
+      "body": "l_shank_link",
+      "pos": [
+        0.013805518720978,
+        0.0339000077958876,
+        -0.0490959026074951
+      ]
+    },
+    "L_spring_shank": {
+      "body": "l_shank_link",
+      "pos": [
+        0.01380551872097802,
+        0.03390000779588764,
+        -0.04909590260749508
+      ]
+    },
+    "r_spring_thigh_frame": {
+      "body": "r_thigh_link",
+      "pos": [
+        0.0133102707719506,
+        -0.0338999999999998,
+        -0.0492324759657446
+      ]
+    },
+    "R_spring_thigh": {
+      "body": "r_thigh_link",
+      "pos": [
+        0.01331027077195055,
+        -0.03389999999999976,
+        -0.04923247596574463
+      ]
+    },
+    "r_spring_shank_frame": {
+      "body": "r_shank_link",
+      "pos": [
+        0.0299251019893872,
+        -0.0338999999999998,
+        -0.041297557687166
+      ]
+    },
+    "R_spring_shank": {
+      "body": "r_shank_link",
+      "pos": [
+        0.02992510198938719,
+        -0.03389999999999976,
+        -0.04129755768716604
+      ]
+    }
+  },
+  "total_bytes": 6590932,
+  "total_vertices": 248959,
+  "total_triangles": 471382,
+  "arena_boxes": [
+    {
+      "name": "stair_step1",
+      "pos": [
+        2.29,
+        0.0,
+        0.1
+      ],
+      "size": [
+        0.29,
+        1.35,
+        0.1
+      ],
+      "color": "#e5e7ec",
+      "riser": "#9aa1b0",
+      "mu": 0.35
+    },
+    {
+      "name": "stair_step2",
+      "pos": [
+        3.58,
+        0.0,
+        0.2
+      ],
+      "size": [
+        1.0,
+        1.35,
+        0.2
+      ],
+      "color": "#dadde4",
+      "riser": "#8a91a1",
+      "mu": 0.85
+    },
+    {
+      "name": "jump400_stage",
+      "pos": [
+        3.35,
+        3.6,
+        0.2
+      ],
+      "size": [
+        1.2,
+        1.25,
+        0.2
+      ],
+      "color": "#dcdfe7",
+      "riser": "#868e9f",
+      "mu": 0.95
+    },
+    {
+      "name": "highland_deck",
+      "pos": [
+        -3.4,
+        0.0,
+        0.175
+      ],
+      "size": [
+        1.1,
+        1.35,
+        0.175
+      ],
+      "color": "#e1e4ea",
+      "riser": "#9ba2b0",
+      "mu": 0.85
+    },
+    {
+      "name": "highland_lip",
+      "pos": [
+        -2.22,
+        0.0,
+        0.2
+      ],
+      "size": [
+        0.08,
+        1.35,
+        0.2
+      ],
+      "color": "#c0c4cf",
+      "riser": "#8b92a3",
+      "mu": 0.85
+    },
+    {
+      "name": "highland_mid",
+      "pos": [
+        -1.76,
+        0.0,
+        0.1
+      ],
+      "size": [
+        0.38,
+        1.35,
+        0.1
+      ],
+      "color": "#eaecf1",
+      "riser": "#a8aebc",
+      "mu": 0.85
+    }
+  ]
+}

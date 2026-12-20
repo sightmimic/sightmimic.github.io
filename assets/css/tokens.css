@@ -1,0 +1,121 @@
+/* Fly UI Design Tokens (aligned with klaybloom/apple-web-design-skill)
+ * Three strict layers: Background -> Opaque Content -> Liquid Glass Chrome
+ */
+:root,
+[data-theme="light"] {
+  /* Layer 1: Background */
+  --background: #f5f5f7;
+  /* Layer 2: Opaque Content Surfaces */
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-sunken: #e8e8ed;
+  --fill-hover: rgba(0, 0, 0, 0.04);
+
+  /* Text & Hairlines */
+  --label: #1d1d1f;
+  --label-secondary: #6e6e73;
+  --label-tertiary: #86868b;
+  --separator: #d2d2d7;
+  --border-control: #7a7a7f;
+
+  /* Graphite Accent (sparingly — one primary action per view) */
+  --accent: #1d1d1f;
+  --accent-hover: #3a3a3c;
+  --on-accent: #ffffff;
+  --focus-ring: #1d1d1f;
+
+  /* Layer 3: Control / Chrome Liquid Glass */
+  --glass: rgba(255, 255, 255, 0.72);
+  --glass-solid: #fbfbfd;
+  --glass-border: rgba(0, 0, 0, 0.10);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  /* Semantic Status (always paired with text) */
+  --info: #0062cc;
+  --info-soft: #e5f0fc;
+  --success: #1e7b34;
+  --success-soft: #e7f4ea;
+  --warning: #9a5600;
+  --warning-soft: #fdf2e1;
+  --danger: #c4211b;
+  --danger-soft: #fdecea;
+
+  /* Elevation (floating chrome only — content uses hairlines) */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+
+  /* System Typography */
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Layout & Chrome */
+  --content-width: 720px;
+  --page-width: 1080px;
+  --toolbar-height: 52px;
+  --blur-glass: 20px;
+
+  /* Motion */
+  --duration-press: 140ms;
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-ui: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer-ui: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+[data-theme="dark"] {
+  --background: #000000;
+  --surface: #1c1c1e;
+  --surface-raised: #2c2c2e;
+  --surface-sunken: #2c2c2e;
+  --fill-hover: rgba(255, 255, 255, 0.08);
+
+  --label: #f5f5f7;
+  --label-secondary: #a1a1a6;
+  --label-tertiary: #6e6e73;
+  --separator: #38383a;
+  --border-control: #8e8e93;
+
+  --accent: #f5f5f7;
+  --accent-hover: #d2d2d7;
+  --on-accent: #1d1d1f;
+  --focus-ring: #f5f5f7;
+
+  --glass: rgba(30, 30, 32, 0.72);
+  --glass-solid: #1c1c1e;
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.60);
+
+  --info: #64aeff;
+  --info-soft: #10263f;
+  --success: #30d158;
+  --success-soft: #12301c;
+  --warning: #ffb340;
+  --warning-soft: #3a2a12;
+  --danger: #ff6961;
+  --danger-soft: #3a1a19;
+
+  --shadow-sm: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.70), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WheelLeg · VL53L9CX + AIO6</title>
+  <meta name="description" content="Unified 6-in-1 527 KiB wheel-leg controller (AIO6) on STM32H7 paired with VL53L9CX 18x14 dToF terrain perception on STM32H523." />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+
+  <!-- Floating Liquid Glass Navigation (Chrome Layer Only) -->
+  <div class="nav-wrap">
+    <nav class="nav-bar" aria-label="Primary">
+      <a href="#top" class="nav-brand">WheelLeg</a>
+      <div class="nav-links">
+        <a href="#demo" data-i18n="nav.demo">在线试玩</a>
+        <a href="#skills" data-i18n="nav.skills">六项技能</a>
+        <a href="#perception" data-i18n="nav.perc">雷达感知</a>
+        <a href="#architecture" data-i18n="nav.arch">架构</a>
+        <a href="#numbers" data-i18n="nav.data">数据</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="切换明暗主题">
+          <svg id="themeIcon" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z"/>
+          </svg>
+        </button>
+        <button id="langBtn" class="btn btn-plain mono" type="button" style="height:32px;font-size:12.5px;">EN</button>
+        <button id="navDemoBtn" class="btn btn-primary" type="button" style="height:34px;padding:0 15px;font-size:13.5px;" data-i18n="nav.try">试玩</button>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="top" class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-i18n="hero.eyebrow">VL53L9CX · AIO6 SuperMimic</p>
+          <h1 data-i18n="hero.title">一套策略，两颗芯片。<br>看清每一步地形。</h1>
+          <p class="hero-sub" data-i18n="hero.sub">
+            527 KiB 统一网络在 STM32H7 上以 100 Hz 统管六项轮腿技能，由 STM32H523 经 18×14 dToF 雷达与 5 Mbps CAN-FD 实时前瞻。
+          </p>
+
+          <div class="hero-cta">
+            <button id="heroDemoBtn" class="btn btn-primary btn-lg" type="button" data-i18n="hero.cta">启动 3D 试玩</button>
+            <a href="#perception" class="link-quiet" data-i18n="hero.secondary">
+              <span>查看 18×14 感知</span>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <video id="heroVideo" autoplay muted loop playsinline poster="media/posters/hero_studio.jpg">
+            <source src="media/videos/hero_studio.mp4" type="video/mp4" />
+          </video>
+          <button id="heroPauseBtn" class="media-pause-btn" type="button" aria-label="暂停或播放">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="4" x2="7" y2="16"/><line x1="13" y1="4" x2="13" y2="16"/></svg>
+          </button>
+        </div>
+
+        <div class="hero-figures reveal">
+          <div class="figure-item">
+            <strong>6 in 1</strong>
+            <span data-i18n="hero.f1">单一 527 KiB 网络覆盖平地、坡道、陀螺、台阶、跳跃与自起</span>
+          </div>
+          <div class="figure-item">
+            <strong>0% → 96.9%</strong>
+            <span data-i18n="hero.f2">低腿进入两级台阶时由盲走到 18×14 感知闭环的通过率跃升</span>
+          </div>
+          <div class="figure-item">
+            <strong>29 / 30</strong>
+            <span data-i18n="hero.f3">400 mm 障碍 GRU 自主起跳成功率，22 组负样本零误触</span>
+          </div>
+          <div class="figure-item">
+            <strong>7.7 KiB</strong>
+            <span data-i18n="hero.f4">AIO6 在 STM32H7 上的全部推理激活 RAM 占用</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 3D SANDBOX -->
+    <section id="demo" class="band">
+      <div class="container">
+        <div class="sec-header reveal">
+          <p class="sec-kicker" data-i18n="demo.kicker">浏览器内实时物理</p>
+          <h2 class="sec-title" data-i18n="demo.title">直接拖拽，现场测试。</h2>
+          <p class="sec-lead" data-i18n="demo.lead">
+            Web Worker 内同时运行闭链气弹簧 MuJoCo 物理、STM32H523 Model A v3（172 KiB）与 STM32H7 AIO6（524 KiB）双网络。开启 ToF 闭环可直接自动上台阶、跃上 400 mm 高台；推倒后自动翻身站起；小陀螺支持世界角锁头与全向平动。
+          </p>
+        </div>
+
+        <div class="demo-stage scroll-stage">
+          <img src="media/posters/demo_poster.jpg" alt="WheelLeg 3D Studio Sandbox" />
+          <div class="demo-stage-bar">
+            <div class="demo-stage-meta">
+              <strong>MuJoCo WASM · Model A v3 + AIO6</strong>
+              <span data-i18n="demo.meta">100 Hz 控车 · 12.5 Hz ToF 闭环感知 · 倒地自起 · 云台世界角锁头</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <a href="demo/index.html" target="_blank" rel="noopener" class="btn" data-i18n="demo.newTab">新标签页打开</a>
+              <button id="openDemoBtn" class="btn btn-primary" type="button" data-i18n="demo.launch">启动 3D 试玩</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="demoDialog" class="demo-dialog">
+      <div class="dialog-head">
+        <span class="dialog-title">WheelLeg · AIO6 3D Sandbox</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <a href="demo/index.html" target="_blank" rel="noopener" class="btn btn-plain" style="height:30px;font-size:13px;" data-i18n="demo.newTab">新标签页打开</a>
+          <button id="closeDemoBtn" class="icon-btn" type="button" aria-label="关闭">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></svg>
+          </button>
+        </div>
+      </div>
+      <iframe id="demoIframe" class="dialog-frame" title="WheelLeg 3D Sandbox"></iframe>
+    </dialog>
+
+    <!-- 3. CLEAN STUDIO SKILL REEL -->
+    <section id="skills">
+      <div class="container">
+        <div class="sec-header reveal">
+          <p class="sec-kicker" data-i18n="skills.kicker">AIO6 统一策略</p>
+          <h2 class="sec-title" data-i18n="skills.title">六项技能，同一套权重。</h2>
+          <p class="sec-lead" data-i18n="skills.lead">
+            无接缝 sin/cos 本体编码配三层 FiLM 技能调制与硬门控 MotionEncoder，五帧纯本体历史在技能热切换瞬间保持物理连续。
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="reel-controls">
+            <div class="seg" id="reelTabs" role="tablist">
+              <button class="seg-btn active" data-reel="studio_stair" type="button" data-i18n="skills.t1">两级上台阶</button>
+              <button class="seg-btn" data-reel="studio_jump" type="button" data-i18n="skills.t2">400 mm 飞跃</button>
+              <button class="seg-btn" data-reel="studio_gyro" type="button" data-i18n="skills.t5">高低陀螺平动</button>
+              <button class="seg-btn" data-reel="studio_sr" type="button" data-i18n="skills.t3">倒地自起</button>
+            </div>
+            <span class="reel-metric" id="reelMetric">20 cm × 2 · max pitch 9.5°</span>
+          </div>
+
+          <div class="reel-stage scroll-stage">
+            <video id="reelVideo" autoplay muted loop playsinline poster="media/posters/studio_stair.jpg">
+              <source src="media/videos/studio_stair.mp4" type="video/mp4" />
+            </video>
+            <button id="reelPauseBtn" class="media-pause-btn" type="button" aria-label="暂停或播放">
+              <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="4" x2="7" y2="16"/><line x1="13" y1="4" x2="13" y2="16"/></svg>
+            </button>
+          </div>
+
+          <div class="reel-foot">
+            <p class="reel-caption" id="reelCaption"></p>
+          </div>
+
+          <!-- Optional collapsible raw blind-vs-perceived engineering captures -->
+          <details class="raw-details">
+            <summary>
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5l5 5-5 5"/></svg>
+              <span data-i18n="skills.rawToggle">展开原始盲走 vs 感知工程对比录制</span>
+            </summary>
+            <div class="raw-grid">
+              <div class="raw-item">
+                <video controls muted playsinline preload="metadata" poster="media/posters/stair_compare.jpg">
+                  <source src="media/videos/stair_compare.mp4" type="video/mp4" />
+                </video>
+                <p data-i18n="skills.raw1">低腿上台阶：盲走 0/64 vs VL53L9CX 62/64</p>
+              </div>
+              <div class="raw-item">
+                <video controls muted playsinline preload="metadata" poster="media/posters/stepdown_compare.jpg">
+                  <source src="media/videos/stepdown_compare.mp4" type="video/mp4" />
+                </video>
+                <p data-i18n="skills.raw2">高腿下高地：自动压低至 26 cm 抑制前栽</p>
+              </div>
+              <div class="raw-item">
+                <video controls muted playsinline preload="metadata" poster="media/posters/autojump_400mm.jpg">
+                  <source src="media/videos/autojump_400mm.mp4" type="video/mp4" />
+                </video>
+                <p data-i18n="skills.raw3">400 mm 障碍 GRU 自动起跳：29/30 零误触</p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 18x14 VL53L9CX PERCEPTION CLOSER LOOK -->
+    <section id="perception" class="band">
+      <div class="container">
+        <div class="sec-header reveal">
+          <p class="sec-kicker" data-i18n="perc.kicker">VL53L9CX · 18×14 Binning 6</p>
+          <h2 class="sec-title" data-i18n="perc.title">252 个像素，读懂前方地形。</h2>
+          <p class="sec-lead" data-i18n="perc.lead">
+            全阵 216×168 SPAD 无裁切合箱，竖装前倾 20°。拖动时间轴或悬停像素，查看 STM32H523 的深度图、腿高指令与分类置信度。
+          </p>
+        </div>
+
+        <div class="perc-shell scroll-stage">
+          <div class="perc-head">
+            <div class="seg" id="percScenarioTabs" role="tablist">
+              <button class="seg-btn active" data-sc="stair" type="button" data-i18n="perc.s1">上台阶</button>
+              <button class="seg-btn" data-sc="highland" type="button" data-i18n="perc.s2">下高地</button>
+              <button class="seg-btn" data-sc="autojump" type="button" data-i18n="perc.s3">400 mm 跳</button>
+              <button class="seg-btn" data-sc="tunnel" type="button" data-i18n="perc.s4">低矮隧道</button>
+            </div>
+            <div class="seg" id="percPlaneTabs" role="tablist">
+              <button class="seg-btn active" data-plane="depth" type="button" data-i18n="perc.p1">深度</button>
+              <button class="seg-btn" data-plane="amp" type="button" data-i18n="perc.p2">回波</button>
+            </div>
+          </div>
+
+          <div class="perc-body">
+            <!-- 18x14 Sensor -->
+            <div class="perc-col">
+              <div class="perc-col-label">
+                <span>18×14 dToF</span>
+                <span class="mono">50 Hz</span>
+              </div>
+              <div class="tof-frame">
+                <canvas id="tofHeatmap" width="14" height="18"></canvas>
+              </div>
+              <div class="tof-hover" id="tofHoverInfo" data-i18n="perc.hover">悬停查看单区距离</div>
+            </div>
+
+            <!-- Real 3D MuJoCo Side-View Studio Video with Native 3D Laser Rays -->
+            <div class="perc-col perc-col-video">
+              <div class="perc-col-label">
+                <span data-i18n="perc.side">3D 侧视射线与腿高响应</span>
+                <span class="mono" id="percPhase">approach</span>
+              </div>
+              <div class="perc-video-stage">
+                <video id="percVideo" autoplay muted loop playsinline preload="auto" poster="media/posters/perc_stair.jpg">
+                  <source src="media/videos/perc_stair.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="perc-video-meta">
+                <span class="mono" id="percPoseMeta">x=0.00m · h=24.0cm · px=180/252</span>
+                <p class="perc-caption" id="percDesc"></p>
+              </div>
+            </div>
+
+            <!-- CAN 0x628 Readout -->
+            <div class="perc-col">
+              <div class="perc-col-label">
+                <span>CAN 0x628</span>
+                <span class="mono" id="percModeTag" style="color:var(--label);font-weight:600;">KEEP</span>
+              </div>
+              <div class="prob-stack">
+                <div class="prob-item">
+                  <div class="prob-top"><span>KEEP</span><strong id="pVal0">0.0%</strong></div>
+                  <div class="prob-track"><div class="prob-fill muted" id="pBar0" style="width:0%"></div></div>
+                </div>
+                <div class="prob-item">
+                  <div class="prob-top"><span>STAIR</span><strong id="pVal1">0.0%</strong></div>
+                  <div class="prob-track"><div class="prob-fill" id="pBar1" style="width:0%"></div></div>
+                </div>
+                <div class="prob-item">
+                  <div class="prob-top"><span>LOWMID</span><strong id="pVal2">0.0%</strong></div>
+                  <div class="prob-track"><div class="prob-fill" id="pBar2" style="width:0%"></div></div>
+                </div>
+                <div class="prob-item">
+                  <div class="prob-top"><span>TUNNEL</span><strong id="pVal3">0.0%</strong></div>
+                  <div class="prob-track"><div class="prob-fill" id="pBar3" style="width:0%"></div></div>
+                </div>
+                <div class="prob-item" style="padding-top:6px;border-top:1px solid var(--separator);">
+                  <div class="prob-top"><span>GRU JUMP</span><strong id="pValJump">0.0%</strong></div>
+                  <div class="prob-track"><div class="prob-fill info" id="pBarJump" style="width:0%"></div></div>
+                </div>
+              </div>
+              <div class="tele-summary">
+                <div class="tele-cell"><span data-i18n="perc.kh">目标腿高</span><strong id="kvTargetH">0.240 m</strong></div>
+                <div class="tele-cell"><span data-i18n="perc.ku">推理耗时</span><strong id="kvComputeUs">1420 µs</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="perc-scrub">
+            <button id="percPlayBtn" class="icon-btn" type="button" aria-label="暂停或播放感知序列">
+              <svg id="percPlayIcon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="4" x2="7" y2="16"/><line x1="13" y1="4" x2="13" y2="16"/></svg>
+            </button>
+            <input id="percSlider" type="range" min="0" max="39" step="1" value="0" aria-label="时间轴" />
+            <span class="mono" style="color:var(--label-secondary);min-width:128px;text-align:right;" id="percTimeLabel">01 / 40 · 0.00 s</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ARCHITECTURE -->
+    <section id="architecture">
+      <div class="container">
+        <div class="sec-header reveal">
+          <p class="sec-kicker" data-i18n="arch.kicker">系统架构</p>
+          <h2 class="sec-title" data-i18n="arch.title">训练与部署，各自纯粹。</h2>
+          <p class="sec-lead" data-i18n="arch.lead">
+            训练端以可微世界模型与多域蒸馏压缩出 527 KiB 单策略；板端将 80 ms 感知与 10 ms 控车彻底解耦到两颗 Cortex-M。
+          </p>
+        </div>
+
+        <div class="arch-shell reveal">
+          <div class="arch-bar">
+            <div class="seg" id="archTabs" role="tablist">
+              <button class="seg-btn active" data-arch="train" type="button" data-i18n="arch.t1">训练闭环</button>
+              <button class="seg-btn" data-arch="deploy" type="button" data-i18n="arch.t2">双 MCU 实车链路</button>
+            </div>
+            <span class="mono" style="color:var(--label-secondary);" id="archBadge">78 + 130 → 6</span>
+          </div>
+
+          <div class="arch-canvas" id="archTrainWrap">
+            <svg class="arch-svg" viewBox="0 0 920 240" aria-label="Training architecture">
+              <g class="arch-node" data-node="collect" data-step="0">
+                <rect class="node-frame" x="16" y="34" width="204" height="106" rx="8"/>
+                <text class="n-kicker" x="34" y="62">01 · COLLECT</text>
+                <text class="n-title" x="34" y="88">MuJoCo Warp</text>
+                <text class="n-sub" x="34" y="112">7 域闭链气弹簧并发采样</text>
+              </g>
+              <path class="arch-wire" d="M220 87 H270"/>
+              <path class="arch-wire-fill" data-seg="0" d="M220 87 H270"/>
+              <g class="arch-node" data-node="worldmodel" data-step="1">
+                <rect class="node-frame" x="270" y="34" width="234" height="106" rx="8"/>
+                <text class="n-kicker" x="288" y="62">02 · FIT &amp; IMAGINE</text>
+                <text class="n-title" x="288" y="88">World Model + DAgger</text>
+                <text class="n-sub" x="288" y="112">BPTT 解析梯度 + 噪声雅可比</text>
+              </g>
+              <path class="arch-wire" d="M504 87 H554"/>
+              <path class="arch-wire-fill" data-seg="1" d="M504 87 H554"/>
+              <g class="arch-node selected" data-node="aio6net" data-step="2">
+                <rect class="node-frame" x="554" y="24" width="350" height="126" rx="8"/>
+                <text class="n-kicker" x="574" y="52">03 · AIO6 ACTOR · 134,065 PARAMS</text>
+                <text class="n-title" x="574" y="78">FiLM + Hard-Gated MotionEnc</text>
+                <text class="n-sub" x="574" y="102">ProprioEnc h130→11 · Trunk 256-128-64→6</text>
+                <text class="n-kicker" x="574" y="128">Seam-free sin/cos + Δq ∈ [-2.95, 2.95]</text>
+              </g>
+              <path class="arch-wire" d="M729 150 V198 H118 V140"/>
+              <path class="arch-wire-fill" data-seg="2" d="M729 150 V198 H118 V140"/>
+              <g class="arch-node" data-node="stage2" data-step="3">
+                <rect class="node-frame" x="286" y="176" width="348" height="44" rx="8"/>
+                <text class="n-sub" x="460" y="203" text-anchor="middle">Stage 2 多域 PPO 精调 + 54×42→18×14 ToF 蒸馏</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="arch-canvas" id="archDeployWrap" style="display:none;">
+            <svg class="arch-svg" viewBox="0 0 920 240" aria-label="Dual MCU deployment">
+              <g class="arch-node" data-node="vl53" data-step="0">
+                <rect class="node-frame" x="16" y="42" width="184" height="114" rx="8"/>
+                <text class="n-kicker" x="34" y="70">I3C2 · 12.5 MHz</text>
+                <text class="n-title" x="34" y="96">VL53L9CX</text>
+                <text class="n-sub" x="34" y="120">18×14 Precision · 50 Hz</text>
+              </g>
+              <path class="arch-wire" d="M200 99 H246"/>
+              <path class="arch-wire-fill" data-seg="0" d="M200 99 H246"/>
+              <g class="arch-node" data-node="h523" data-step="1">
+                <rect class="node-frame" x="246" y="34" width="226" height="130" rx="8"/>
+                <text class="n-kicker" x="264" y="62">DC_NPU · STM32H523</text>
+                <text class="n-title" x="264" y="88">Model A v3 (FP32)</text>
+                <text class="n-sub" x="264" y="112">80 ms · 201 KiB · 25.8 KiB RAM</text>
+                <text class="n-kicker" x="264" y="138">输出 target_h + 4 类概率</text>
+              </g>
+              <path class="arch-wire" d="M472 78 H612"/>
+              <path class="arch-wire-fill" data-seg="1" d="M472 78 H612"/>
+              <text class="mono" x="542" y="66" text-anchor="middle" fill="var(--info)">0x628 · 5M FD</text>
+              <path class="arch-wire" d="M612 122 H472"/>
+              <path class="arch-wire-fill" data-seg="2" d="M612 122 H472"/>
+              <text class="mono" x="542" y="144" text-anchor="middle" fill="var(--label-secondary)">0x620–622 · 10ms</text>
+              <g class="arch-node" data-node="h7" data-step="2">
+                <rect class="node-frame" x="612" y="34" width="292" height="130" rx="8"/>
+                <text class="n-kicker" x="630" y="62">CHASSIS · STM32H7</text>
+                <text class="n-title" x="630" y="88">AIO6 Cube.AI + 6-Axis PD</text>
+                <text class="n-sub" x="630" y="112">10 ms · 527 KiB · 7.7 KiB RAM</text>
+                <text class="n-kicker" x="630" y="138">4×DM8009 (±40 Nm) · 2×C620</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="arch-foot">
+            <div>
+              <strong id="archTitle"></strong>
+              <p id="archText"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. NUMBERS & HARDWARE SPECS -->
+    <section id="numbers" class="band">
+      <div class="container">
+        <div class="bench-head reveal">
+          <div>
+            <p class="sec-kicker" data-i18n="num.kicker">仿真闸门与板端规格</p>
+            <h2 class="sec-title" data-i18n="num.title">每一项提升，清晰可查。</h2>
+          </div>
+          <div class="seg" id="benchTabs" role="tablist">
+            <button class="seg-btn active" data-bench="closedloop" type="button" data-i18n="num.t1">地形闭环</button>
+            <button class="seg-btn" data-bench="modelv3" type="button" data-i18n="num.t2">Model A v2 → v3</button>
+            <button class="seg-btn" data-bench="aio6evo" type="button" data-i18n="num.t3">AIO6 六技能</button>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+            <span id="benchSub" style="font-size:14px;color:var(--label-secondary);"></span>
+            <span class="mono" style="color:var(--label-secondary);" id="benchLegend"></span>
+          </div>
+          <div class="bench-list" id="benchList"></div>
+        </div>
+
+        <div class="specs-grid reveal">
+          <div class="spec-col">
+            <h3>STM32H523 · DC_NPU</h3>
+            <p class="spec-sub" data-i18n="sp.h5sub">独立雷达感知板（ST Edge AI Core v2.1.0 实测生成）</p>
+            <dl class="spec-dl">
+              <div><dt data-i18n="sp.core">处理器</dt><dd>Cortex-M33 @ 250 MHz</dd></div>
+              <div><dt data-i18n="sp.sensor">光学前端</dt><dd>VL53L9CX 18×14 · I3C2 12.5M</dd></div>
+              <div><dt data-i18n="sp.model">推理网络</dt><dd>Model A v3 (FP32) · 80 ms</dd></div>
+              <div><dt data-i18n="sp.flash">总 Flash</dt><dd>201,204 B (196.5 KiB)</dd></div>
+              <div><dt data-i18n="sp.ram">总 RAM</dt><dd>25,864 B (25.3 KiB)</dd></div>
+              <div><dt data-i18n="sp.err">主机最大误差</dt><dd>3.34e-6</dd></div>
+              <div><dt data-i18n="sp.bus">板间总线</dt><dd>FDCAN2 1M/5M · 0x620–0x628</dd></div>
+            </dl>
+          </div>
+
+          <div class="spec-col">
+            <h3>STM32H7 · AIO6</h3>
+            <p class="spec-sub" data-i18n="sp.h7sub">底盘六合一控制主控（单权重覆盖四槽位）</p>
+            <dl class="spec-dl">
+              <div><dt data-i18n="sp.core">处理器</dt><dd>Cortex-M7 · FreeRTOS</dd></div>
+              <div><dt data-i18n="sp.model">推理网络</dt><dd>AIO6 FiLM + MotionEnc (FP32)</dd></div>
+              <div><dt data-i18n="sp.io">张量接口</dt><dd>obs[78] + hist[130] → act[6]</dd></div>
+              <div><dt data-i18n="sp.params">参数与算力</dt><dd>134,065 params · 144,578 MACC</dd></div>
+              <div><dt data-i18n="sp.flash">权重 Flash</dt><dd>539,844 B (527.2 KiB)</dd></div>
+              <div><dt data-i18n="sp.ram">激活 RAM</dt><dd>7,880 B (7.70 KiB)</dd></div>
+              <div><dt data-i18n="sp.err">主机最大误差</dt><dd>2.86e-6</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="faq-head reveal">
+          <h2 class="sec-title" data-i18n="faq.title">常见问题。</h2>
+          <button id="faqAllBtn" class="btn btn-plain" type="button" data-i18n="faq.expand">全部展开</button>
+        </div>
+        <div class="faq-list reveal" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- 8. CITATION & FOOTER -->
+    <section id="cite" class="band" style="padding:84px 0;">
+      <div class="container">
+        <div class="reading reveal">
+          <p class="sec-kicker">BibTeX</p>
+          <h2 style="font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.02em;margin:0 0 10px;" data-i18n="cite.title">
+            18×14 dToF 感知与 AIO6 六合一轮腿控制
+          </h2>
+
+          <div class="cite-block">
+            <button id="copyBibBtn" class="btn cite-copy" type="button" data-i18n="cite.copy">复制</button>
+            <pre class="bibtex" id="bibtexCode">@misc{wheelleg2026aio6,
+  title  = {VL53L9CX 18x14 dToF Perception and Unified 6-in-1 AIO6 Control
+            for Closed-Chain Wheel-Legged Robots},
+  year   = {2026},
+  note   = {STM32H523 DC_NPU (201 KiB) + STM32H7 AIO6 (527 KiB, 100 Hz)}
+}</pre>
+          </div>
+        </div>
+
+        <footer class="site-foot">
+          <span data-i18n="cite.scope">VL53L9CX · AIO6 SuperMimic</span>
+          <span class="mono">STM32H523 + STM32H7</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
